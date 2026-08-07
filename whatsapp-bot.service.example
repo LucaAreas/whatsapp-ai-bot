@@ -1,0 +1,23 @@
+[Unit]
+Description=WhatsApp AI Bot
+After=network.target
+
+[Service]
+Type=simple
+User=SEU_USUARIO
+WorkingDirectory=/home/SEU_USUARIO/whatsapp-ai-bot
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+# Como instalar:
+# 1. sudo cp whatsapp-bot.service.example /etc/systemd/system/whatsapp-bot.service
+# 2. Edite o arquivo copiado e substitua SEU_USUARIO e o caminho pelo seu usuário real
+# 3. sudo systemctl daemon-reload
+# 4. sudo systemctl enable whatsapp-bot
+# 5. sudo systemctl start whatsapp-bot
+# 6. sudo systemctl status whatsapp-bot   (para verificar)
+# 7. journalctl -u whatsapp-bot -f        (para ver logs em tempo real)
